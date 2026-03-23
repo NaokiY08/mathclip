@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Clipboard Server</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        macros: {
+          bm: ['{\\boldsymbol{#1}}', 1]
+        }
+      },
+      svg: {
+        fontCache: 'none'
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-svg.js"></script>
+  <!-- MathJax v4 が現行版 -->
+</head>
+<body>
+  <main class="container">
+    <h1>数式レンダリング → クリップボードコピー</h1>
+
+    <label for="latexInput">LaTeX入力</label>
+    <textarea id="latexInput" rows="8" placeholder="例: \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}"></textarea>
+
+    <div class="controls">
+      <label>
+        <input type="checkbox" id="displayMode" checked />
+        ディスプレイ数式
+      </label>
+
+      <button id="renderBtn">レンダリング</button>
+      <button id="copySvgBtn">SVGコピー</button>
+      <button id="copyTexBtn">TeXコピー</button>
+      <button id="copyBothBtn">SVG + TeXコピー</button>
+    </div>
+
+    <section>
+      <h2>プレビュー</h2>
+      <div id="preview" class="preview"></div>
+    </section>
+
+    <section>
+      <h2>状態</h2>
+      <div id="status" class="status">未実行</div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
